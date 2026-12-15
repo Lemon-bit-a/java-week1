@@ -19,43 +19,43 @@ public class ScoreController{
     }
    
     @GetMapping("/scores")
-    public List<Score>getScores(){
-        return scoreService.getAll();
+    public Result<List<Score>>getScores(){
+        return Result.success(scoreService.getAll());
     }
 
     @GetMapping("/scores/good")
-    public List<Score> getGoodScores(){
-        return scoreService.getGood();
+    public Result<List<Score>> getGoodScores(){
+        return Result.success(scoreService.getGood());
     }
 
     @GetMapping("/scores/{name}")
-    public List<Score>getOne(@PathVariable String name){
-        return scoreService.getByName(name);
+    public Result<List<Score>>getOne(@PathVariable String name){
+        return Result.success(scoreService.getByName(name));
     }
 
     @PostMapping("/scores")
-    public int add(@RequestBody Map<String, Object> body){
-        return scoreService.addList((String)body.get("name"), (Integer)body.get("score"));
+    public Result<Integer> add(@RequestBody Map<String, Object> body){
+        return Result.success(scoreService.addList((String)body.get("name"), (Integer)body.get("score")));
     }
 
     @PutMapping("/scores/{name}")
-    public int update(@PathVariable String name , @RequestBody Map<String, Object> body){
-        return scoreService.update(name, (Integer)body.get("score"));
+    public Result<Integer> update(@PathVariable String name , @RequestBody Map<String, Object> body){
+        return Result.success(scoreService.update(name, (Integer)body.get("score")));
     }
 
     @DeleteMapping("/scores/{name}")
-    public int delete(@PathVariable String name){
-        return scoreService.delete(name);
+    public Result<Integer> delete(@PathVariable String name){
+        return Result.success(scoreService.delete(name));
     }
 
     @GetMapping("/scores/page")
-    public List<Score> getpage(@RequestParam int page, @RequestParam int size){
+    public Result<List<Score>> getpage(@RequestParam int page, @RequestParam int size){
         int offset =(page - 1) * size;
-        return  scoreService.getPage(size, offset); 
+        return  Result.success(scoreService.getPage(size, offset)); 
     }
 
     @GetMapping("/scores/search")
-    public List<Score>search(@RequestParam String name){
-        return scoreService.search(name);
+    public Result<List<Score>>search(@RequestParam String name){
+        return Result.success(scoreService.search(name));
     }
 }
