@@ -1,6 +1,7 @@
-package com.example.demo;   // TODO: 抄 ScoreController.java 顶部的 package
+package com.example.demo;
 
 import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 @Service
@@ -30,9 +31,18 @@ public class ScoreService {
         return scoreMapper.delete(name);
     }
     public int addList(String name ,Integer score){
+        if(name == null || name.trim().isEmpty()){
+            throw new BusinessException("名字不能为空");
+        }
+        if(score == null || score<0 || score>100){
+            throw new BusinessException("分数必须在0到100之间");
+        }
         return scoreMapper.insert(name, score);
     }
     public int update(String name, Integer score){
+        if(score == null || score<0 || score>100){
+            throw new BusinessException("分数必须在0到100之间");
+        }
         return scoreMapper.update(name, score);
     }
 }
