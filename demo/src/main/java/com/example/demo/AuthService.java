@@ -1,15 +1,19 @@
 package com.example.demo;
 
 import java.util.UUID;
+import java.time.Duration;
 
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 @Service
 public class AuthService {
     private final UserMapper userMapper;
+    private final StringRedisTemplate stringRedisTemplate;
 
-    public AuthService(UserMapper userMapper){
+    public AuthService(UserMapper userMapper,StringRedisTemplate stringRedisTemplate){
         this.userMapper = userMapper;
+        this.stringRedisTemplate = stringRedisTemplate;
     }
     public String login(String username, String password){
         User user = userMapper.findByUsername(username);
@@ -17,7 +21,7 @@ public class AuthService {
             throw new BusinessException("用户名或密码错误");
         }
         String token = UUID.randomUUID().toString();
-        TokenStore.TOKENS.put(token,username);
+        stringRedisTemplate.opsForValue().set("token:"+token,username, java.time.Duration.ofHours(2));
         return token;
     }
 

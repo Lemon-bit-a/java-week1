@@ -1,17 +1,24 @@
 package com.example.demo;
 
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 public class AuthInterceptor implements HandlerInterceptor {
+    private final StringRedisTemplate stringRedisTemplate;
+    public AuthInterceptor(StringRedisTemplate stringRedisTemplate){
+        this.stringRedisTemplate = stringRedisTemplate;
+    }
+
     @Override
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
                              Object handler) throws Exception {
-        String key = request.getHeader("Authorization");
-        if(key == null || key.isEmpty() ||!TokenStore.TOKENS.containsKey(key)){
+        String token = request.getHeader("Authorization");
+        String username = stringRedisTemplate.opsForValue().get("token:"+token);
+        if(token == null || token.isEmpty() ||username == null){
             response.setStatus(401);
             response.setContentType("application/json;charset=utf-8");
             response.getWriter().write("{\"code\":401,\"msg\":\"未登录\",\"data\":null}");
