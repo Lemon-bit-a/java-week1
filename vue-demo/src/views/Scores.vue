@@ -1,8 +1,8 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import ScoreItem from '../components/ScoreItem.vue'
-import { useRoute } from 'vue-router'
-const router = useRoute()
+import { useRouter } from 'vue-router'
+const router = useRouter()
 
 const scores = ref([])
 
@@ -45,7 +45,7 @@ async function removeStudent(index) {
 async function loadScores() {
     token = localStorage.getItem('token')
     if(!token){
-        RouterLink.push('/login')
+        router.push('/login')
         return
     }
   const res = await fetch('http://localhost:8080/scores',{
