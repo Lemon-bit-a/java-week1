@@ -55,8 +55,7 @@ async function addStudent() {
     alert(result.msg)
   }
 }
-async function removeStudent(index) {
-  const name =scores.value[index].name
+async function removeStudent(name) {
   const res = await fetch(`http://localhost:8080/scores/${name}`,{
     method:'DELETE',
     headers:{Authorization:token}
@@ -70,16 +69,10 @@ async function removeStudent(index) {
   }
 }
 function startEdit(student) {
-  editingName.value = student.name    // 记下正在改谁
-  editingScore.value = student.score     // 把当前分数填进编辑框
+  editingName.value = student.name    
+  editingScore.value = student.score     
 }
 
-// TODO6：saveEdit。需求：
-// 1. async 函数，fetch 发 PUT 到 http://localhost:8080/scores/ + editingName.value（模板字符串）
-// 2. headers 带 Content-type 和 Authorization（同 addStudent）
-// 3. body 是 JSON.stringify({ name: editingName.value, score: Number(editingScore.value) })
-// 4. result.code === 200 时：清空 editingName 和 editingScore，调 loadScores()
-// 5. 否则 alert(result.msg)
 async function saveEdit() {
   const res = await fetch(`http://localhost:8080/scores/${editingName.value}`,{
     method:'PUT',
@@ -128,7 +121,7 @@ onMounted(()=>{
     <button @click="editingName = ''">取消</button>
   </div>
   <ul>
-    <ScoreItem v-for="(s,index) in filteredScores" :key="s.name" :student="s" @delete="removeStudent(index)" @edit="startEdit(s)" />
+    <ScoreItem v-for="(s,index) in filteredScores" :key="s.name" :student="s" @delete="removeStudent(s.name)" @edit="startEdit(s)" />
   </ul>
 
 </template>
