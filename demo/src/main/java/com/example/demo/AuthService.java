@@ -24,15 +24,5 @@ public class AuthService {
         stringRedisTemplate.opsForValue().set("token:"+token,username, java.time.Duration.ofHours(2));
         return token;
     }
-    public int register(String username, String password){
-        if (username == null || password == null) {
-            throw new BusinessException("用户名或密码为空");
-        }
-        User user2 = userMapper.findByUsername(username);
-        if (user2 != null) {
-            throw new BusinessException("用户名已存在");
-        }
-        return userMapper.insertUser(username, password);
-    }
 
 }

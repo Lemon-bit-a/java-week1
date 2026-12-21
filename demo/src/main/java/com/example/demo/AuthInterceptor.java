@@ -16,9 +16,6 @@ public class AuthInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
                              Object handler) throws Exception {
-        if("OPTIONS".equals(request.getMethod())){
-            return true;
-        }
         String token = request.getHeader("Authorization");
         String username = stringRedisTemplate.opsForValue().get("token:"+token);
         if(token == null || token.isEmpty() ||username == null){
