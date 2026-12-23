@@ -10,6 +10,7 @@ let chart = null
 
 function render() {
   if (!chart) return
+  chart.clear()
   if (props.chartType === 'pie') {
     // 饼图：没有坐标轴，data 是 {name, value} 对象数组
     chart.setOption({
