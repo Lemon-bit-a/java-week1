@@ -33,7 +33,8 @@ const filteredScores = computed(() => {
   return scores.value.filter(s => s.name.includes(keyword.value))
 })
 
-const sortDesc = ref(true)   
+const sortDesc = ref(true)
+const chartType = ref('bar')   // 当前图类型：'bar' 柱状 / 'line' 折线 / 'pie' 饼图   
 const sortedScores = computed(() => {
   return [...filteredScores.value].sort((a, b) =>
     sortDesc.value ? b.score - a.score:a.score - b.score 
@@ -132,7 +133,12 @@ onMounted(()=>{
 <template>
   <h1>成绩列表</h1>
   <p>平均分：{{ avgScore }} ｜ 及格人数：{{ passCount }} / {{ scores.length }} ｜ 最高分：{{ topStudent ? topStudent.name + ' ' + topStudent.score : '暂无' }}</p>
-  <ScoreChart :scores="sortedScores" />
+  <div>
+    <button @click="chartType = 'bar'">柱状图</button>
+    <button @click="chartType = 'line'">折线图</button>
+    <button @click="chartType = 'pie'">饼图</button>
+  </div>
+  <ScoreChart :scores="sortedScores" :chart-type="chartType" />   <!-- TODO5：左边子组件收件人名字（横杠写法），右边父组件的值 -->
   <input v-model="newName" placeholder = "名字"/>
   <input v-model="newScore" placeholder = "分数"/>
   <button @click="addStudent">加一个学生</button>
