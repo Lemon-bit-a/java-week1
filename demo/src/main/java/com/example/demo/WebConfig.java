@@ -17,7 +17,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(new AuthInterceptor(stringRedisTemplate)).addPathPatterns("/scores/**").excludePathPatterns("/auth/login");
+          registry.addInterceptor(new AuthInterceptor(stringRedisTemplate)).addPathPatterns("/scores/**", "/api/**").excludePathPatterns("/auth/login");
     }
 
     public void addCorsMappings(CorsRegistry registry){
