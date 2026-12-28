@@ -10,14 +10,15 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebConfig implements WebMvcConfigurer {
 
     private final StringRedisTemplate stringRedisTemplate;
-    public WebConfig(StringRedisTemplate stringRedisTemplate) {
+    private final UserMapper userMapper;
+    public WebConfig(StringRedisTemplate stringRedisTemplate, UserMapper userMapper) {
         this.stringRedisTemplate = stringRedisTemplate;
+        this.userMapper = userMapper;
     }
-
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-          registry.addInterceptor(new AuthInterceptor(stringRedisTemplate)).addPathPatterns("/scores/**", "/api/**").excludePathPatterns("/auth/login");
+          registry.addInterceptor(new AuthInterceptor(stringRedisTemplate,userMapper)).addPathPatterns("/scores/**", "/api/**").excludePathPatterns("/auth/login");
     }
 
     public void addCorsMappings(CorsRegistry registry){

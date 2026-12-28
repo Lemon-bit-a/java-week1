@@ -17,9 +17,6 @@ public class DashboardService {
         this.metricDataMapper=metricDataMapper;
         this.metricDefMapper = metricDefMapper;
     }
-    // TODO1：构造器注入上面两个 Mapper（照 MetricDefService 的写法）
-
-    // TODO2：overview / trend / deptShare 三个方法，参数和 Mapper 一致，直接 return 转发
     public List<Map<String, Object>> overview(String startDate, String endDate, String dept){
         return metricDataMapper.overview(startDate, endDate, dept);
     }
@@ -29,6 +26,15 @@ public class DashboardService {
     public List<Map<String, Object>> deptShare(String metricCode, String startDate,String endDate){
         return metricDataMapper.deptShare(metricCode, startDate, endDate);
     }
+    public List<Map<String, Object>> deptRanking(String metricCode, String startDate, String endDate){
+        return metricDataMapper.deptRanking(metricCode, startDate, endDate);
+    }
+    public List<Map<String, Object>> deptDetail(String metricCode,String dept){
+        String endDate = LocalDate.now().toString();
+        String startDate = LocalDate.now().minusDays(6).toString();
+        return metricDataMapper.deptDetail(metricCode, dept, startDate, endDate);
+    }
+
 
     public int generate() {
         String[] depts = {"华东", "华北", "华南", "西南"};
@@ -45,8 +51,6 @@ public class DashboardService {
                     data.setDeptName(dept);
                     data.setStatDate(date);
                     data.setValue(BigDecimal.valueOf(base * (0.9 + random.nextDouble() * 0.2)));
-                    // TODO3：给 data 填 metricId / deptName / statDate / value
-                    // value = BigDecimal.valueOf(base * (0.9 + random.nextDouble() * 0.2))
                     count += metricDataMapper.insertData(data);
                 }
             }
@@ -62,9 +66,5 @@ public class DashboardService {
             case "headcount":    return 180;
             default:             return 100;
         }
-
-        // TODO4：switch 按 code 返回基准值
-        // sales_amount -> 100000，order_count -> 3000
-        // yield_rate -> 97，headcount -> 180，其他 -> 100
     }
 }

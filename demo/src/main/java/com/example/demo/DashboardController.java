@@ -28,6 +28,14 @@ public class DashboardController {
     public Result<List<Map<String, Object>>> deptShare(@RequestParam String metricCode,@RequestParam String startDate,@RequestParam String endDate){
         return Result.success(dashboardService.deptShare(metricCode, startDate, endDate));
     }
+    @GetMapping("/api/dashboard/dept-ranking")
+    public Result<List<Map<String, Object>>> deptRanking(@RequestParam String metricCode,@RequestParam String startDate,@RequestParam String endDate){
+        return Result.success(dashboardService.deptRanking(metricCode,startDate,endDate));
+    }
+    @GetMapping("/api/dashboard/dept-detail")
+    public Result<List<Map<String, Object>>> deptDetail(@RequestParam String metricCode,@RequestParam String dept){
+        return Result.success(dashboardService.deptDetail(metricCode, dept));
+    }
     @PostMapping("/api/dashboard/generate")
     public Result<Integer> generate(){
         return Result.success(dashboardService.generate());

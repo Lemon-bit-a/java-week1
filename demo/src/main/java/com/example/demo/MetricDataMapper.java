@@ -49,6 +49,30 @@ public interface MetricDataMapper {
                                         @Param("startDate") String startDate,
                                         @Param("endDate") String endDate);
 
+    @Select("<script>" +
+    "select d.dept_name AS deptName, SUM(d.value) AS total " +
+    "from metric_data d join metric_def m on d.metric_id = m.id " +
+    "where m.code = #{metricCode} and d.stat_date>=#{startDate} and d.stat_date&lt;=#{endDate} " +
+    "group by d.dept_name " +
+    "order by total DESC " +
+    "</script>")
+    List<Map<String, Object>> deptRanking(@Param("metricCode") String metricCode,
+                                        @Param("startDate") String startDate,
+                                        @Param("endDate") String endDate);
+
+    @Select("<script> " +
+    "select date_format(d.stat_date, '%Y-%m-%d') AS statDate, SUM(d.value) AS total " +
+    "from metric_data d join metric_def m on d.metric_id = m.id " +
+    "where m.code = #{metricCode} and d.dept_name = #{dept} and d.stat_date>=#{startDate} and d.stat_date&lt;=#{endDate} " +
+    "group by d.stat_date " +
+    "order by d.stat_date " +
+    "</script>")
+    List<Map<String, Object>> deptDetail(@Param("metricCode") String metricCode,
+                                    @Param("dept") String dept,
+                                    @Param("startDate") String startDate,
+                                    @Param("endDate") String endDate);
+
+
     @Insert("insert into metric_data(metric_id,dept_name,stat_date,value) values(#{metricId},#{deptName},#{statDate},#{value}) on duplicate key update value = values(value)")
     int insertData(MetricData data);
 }
